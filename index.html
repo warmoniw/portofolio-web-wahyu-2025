@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Fotografer & Penulis Ulasan Game</title>
+    <style>
+        /* --- Import Font Futuristik --- */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap');
+
+        /* --- Variabel Warna & Pengaturan Dasar --- */
+        :root {
+            --bg-color: #0a0a14;
+            --primary-text: #e0e0e0;
+            --neon-blue: #00d4ff;
+            --neon-purple: #d000ff;
+            --card-bg: #1a1a2e;
+            --border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            font-family: 'Rajdhani', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Utilitas & Animasi --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            padding: 80px 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* --- Navigasi Sticky --- */
+        .main-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 20, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 0;
+        }
+
+        .main-nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            color: #fff;
+            text-decoration: none;
+            text-shadow: 0 0 8px var(--neon-purple);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: var(--primary-text);
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        /* --- Halaman Utama (Hero) dengan Parallax --- */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100vh;
+            background-image: url('https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=2020&auto=format&fit=crop'); /* Ganti dengan gambar cyberpunk Anda */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efek Parallax */
+            position: relative;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 20, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 4em;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 1.5em;
+            color: var(--primary-text);
+        }
+
+        /* --- Portofolio Fotografi --- */
+        #photography .filter-buttons {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--primary-text);
+            padding: 10px 20px;
+            margin: 0 5px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--neon-blue);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease-out;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 10, 20, 0.9), transparent);
+            color: #fff;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.4s ease-out;
+        }
+
+        .gallery-item:hover .overlay {
+            transform: translateY(0);
+        }
+
+        /* --- Ulasan Game --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(208, 0, 255, 0.2);
+        }
+
+        .review-card h3 {
+            color: var(--neon-purple);
+            text-shadow: 0 0 5px var(--neon-purple);
+            margin-bottom: 15px;
+        }
+
+        .star-rating {
+            margin: 15px 0;
+            color: var(--neon-blue);
+        }
+
+        .star-rating .filled {
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .review-card a {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* --- Footer --- */
+        .site-footer {
+            background: var(--card-bg);
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .social-icons a {
+            color: var(--primary-text);
+            font-size: 1.8em;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--neon-purple);
+            text-shadow: 0 0 10px var(--neon-purple);
+        }
+
+        .site-footer p {
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+
+        /* --- Responsif untuk Mobile --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+            .hero-content p {
+                font-size: 1.2em;
+            }
+            .main-nav .container {
+                flex-direction: column;
+            }
+            .nav-links {
+                margin-top: 15px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            .reviews-grid, .gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <header class="main-nav">
+        <div class="container">
+            <a href="#home" class="logo">Portofolio</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#photography">Fotografi</a></li>
+                    <li><a href="#reviews">Ulasan Game</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Halaman Utama -->
+        <section id="home">
+            <div class="hero-content">
+                <h1>WAHYU ARIEF RIYANTO</h1>
+                <p>Fotografer & Penulis Ulasan Game</p>
+            </div>
+        </section>
+
+        <!-- Portofolio Fotografi -->
+        <section id="photography">
+            <div class="container">
+                <h2>Portofolio Fotografi</h2>
+                <div class="gallery">
+                    <!-- Item Galeri (Ganti dengan gambar Anda) -->
+                    <div class="gallery-item" data-category="portrait">
+                        <img src="adi.jpg" alt="portrait Photography 1">
+                        <div class="overlay"><h3>My younger sibling</h3></div>
+                    </div>
+                    <div class="gallery-item" data-category="portrait">
+                        <img src="cewek random.jpg" alt="Portrait Photography 1">
+                        <div class="overlay"><h3>Lasem city, Indonesia</h3></div>
+                    </div>
+                    <div class="gallery-item" data-category="portrait">
+                        <img src="raka.jpg" alt="portrait Photography 1">
+                        <div class="overlay"><h3>He's my friend</h3></div>
+                    </div>
+                    <div class="gallery-item" data-category="landscape">
+                        <img src="bali.jpg" alt="landscape Photography 2">
+                        <div class="overlay"><h3>Tourist rest area</h3></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ulasan Game -->
+        <section id="reviews">
+            <div class="container">
+                <h2>Ulasan Game</h2>
+                <div class="reviews-grid">
+                    <!-- Kartu Ulasan 1 -->
+                    <article class="review-card">
+                        <h3>Devil May Cry series</h3>
+                        <div class="star-rating">
+                            <span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span>
+                        </div>
+                        <p>Seri Devil May Cry adalah salah satu waralaba game aksi paling ikonik dari Capcom, dikenal karena gaya bertarung yang cepat dan penuh gaya (stylish hack-and-slash), atmosfer gothic, serta karakter-karakter karismatik.</p>
+                    </article>
+                    <!-- Kartu Ulasan 2 -->
+                    <article class="review-card">
+                        <h3>Little Nightmare Series</h3>
+                        <div class="star-rating">
+                            <span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span>★</span>
+                        </div>
+                        <p>Seri Little Nightmares adalah waralaba horor-petualangan yang dikembangkan oleh Tarsier Studios dan diterbitkan oleh Bandai Namco. Game ini terkenal karena atmosfernya yang mencekam, narasi tanpa kata, dan desain visual yang mengganggu namun indah.</p>
+                    </article>
+                    <!-- Kartu Ulasan 3 -->
+                    <article class="review-card">
+                        <h3>Little Misfortune</h3>
+                        <div class="star-rating">
+                            <span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled">★</span><span class="filled"></span>
+                        </div>
+                        <p>Little Misfortune adalah bahwa kebahagiaan sejati tidak datang dari hadiah atau janji, melainkan dari keberanian menghadapi kenyataan dan memilih kebaikan di tengah penderitaan.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="social-icons">
+            <!-- Ganti # dengan link sosial media Anda. Gunakan ikon dari FontAwesome jika perlu -->
+            <a href="https://www.instagram.com/fiwa_photographers?igsh=eGt6dmp5OGlqc3Fm" title="Instagram">IG</a>
+            <a href="https://www.youtube.com/@awifR.2008" title="youtube/YT">YT</a>
+        </div>
+        <p>&copy; 2024 Wahyu Arief. Dibuat dengan inspirasi dari masa depan.</p>
+    </footer>
+
+</body>
+</html>
